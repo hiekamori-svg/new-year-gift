@@ -8,723 +8,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Marck+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #0e0a07;
-      --gold: #f0d7a8;
-      --cream: #f5efe3;
-      --ink: #322417;
-      --wax: #1d574b;
-      --wax-light: #2b7a69;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: radial-gradient(circle at 50% 62%, rgba(168, 114, 52, 0.36) 0%, rgba(28, 19, 12, 0.94) 55%, #090604 100%);
-      background-color: var(--bg-dark);
-      color: var(--cream);
-      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
-    }
-
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .music-fab {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(24, 17, 11, 0.78);
-      border: 1px solid rgba(240, 215, 168, 0.4);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 500;
-      backdrop-filter: blur(8px);
-      cursor: pointer;
-    }
-
-    .music-fab .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #888;
-      transition: background 0.3s, box-shadow 0.3s;
-    }
-
-    .music-fab.playing .dot {
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
-    }
-
-    .app {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px 40px;
-    }
-
-    .screen {
-      display: none;
-      width: 100%;
-      max-width: 440px;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      animation: fadeUp 0.55s ease both;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .serif-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      color: var(--cream);
-      line-height: 1.18;
-    }
-
-    .btn-gold {
-      width: 100%;
-      max-width: 280px;
-      padding: 15px 24px;
-      border: none;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #f3dcaf 0%, #e4c68e 100%);
-      color: #21160c;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .btn-gold:active {
-      transform: scale(0.97);
-    }
-
-    .btn-outline {
-      width: 100%;
-      max-width: 280px;
-      padding: 14px 24px;
-      border: 1px solid rgba(240, 215, 168, 0.45);
-      border-radius: 4px;
-      background: rgba(20, 14, 9, 0.55);
-      color: var(--cream);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    #screen-intro .serif-title {
-      font-size: clamp(28px, 7.5vw, 36px);
-      margin-bottom: 18px;
-    }
-
-    .intro-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      color: rgba(245, 239, 227, 0.72);
-      margin-bottom: 14px;
-    }
-
-    .intro-input {
-      width: 100%;
-      max-width: 300px;
-      padding: 15px 18px;
-      border-radius: 4px;
-      border: 1px solid rgba(240, 215, 168, 0.45);
-      background: rgba(15, 11, 7, 0.68);
-      color: var(--cream);
-      font-size: 16px;
-      text-align: center;
-      outline: none;
-      margin-bottom: 20px;
-    }
-
-    #screen-greeting .greeting-name {
-      font-family: 'Marck Script', cursive;
-      font-size: clamp(46px, 12vw, 60px);
-      color: var(--cream);
-      margin-bottom: 10px;
-    }
-
-    #screen-greeting .greeting-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 24px;
-      color: rgba(245, 239, 227, 0.78);
-    }
-
-    .envelope-wrap {
-      position: relative;
-      width: min(88vw, 340px);
-      height: 215px;
-      margin: 20px auto 26px;
-      perspective: 1000px;
-      cursor: pointer;
-    }
-
-    .envelope-back {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #e7dac2 0%, #f4ede0 100%);
-      border-radius: 6px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .envelope-letter-peek {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      top: 12px;
-      bottom: 12px;
-      background: #fbf7ef;
-      border-radius: 4px;
-      z-index: 2;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
-    }
-
-    .envelope-front {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      border-radius: 6px;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .envelope-front::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #f2e8d5 0%, #e5d6bc 100%);
-      clip-path: polygon(0 0, 50% 54%, 0 100%);
-    }
-
-    .envelope-front::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(225deg, #f2e8d5 0%, #e1d1b5 100%);
-      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
-    }
-
-    .envelope-bottom {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      background: linear-gradient(0deg, #efe4ce 0%, #f8f2e6 100%);
-      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      border-radius: 0 0 6px 6px;
-      pointer-events: none;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 122px;
-      background: linear-gradient(180deg, #fdf8ee 0%, #e7d9bf 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, z-index 0.1s 0.45s;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .envelope-label {
-      position: absolute;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      z-index: 6;
-      font-family: 'Marck Script', cursive;
-      font-size: 28px;
-      color: #3a2b1d;
-      padding: 0 18px 2px;
-      border-bottom: 1px solid rgba(58, 43, 29, 0.25);
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    .wax-seal {
-      position: absolute;
-      left: 50%;
-      top: 100px;
-      transform: translate(-50%, -50%);
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #3a9480 0%, var(--wax) 65%, #113830 100%);
-      z-index: 7;
-      display: grid;
-      place-items: center;
-      color: #f3e4c3;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      border: 3px solid rgba(18, 56, 48, 0.85);
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .shard {
-      position: absolute;
-      left: 50%;
-      top: 100px;
-      width: 22px;
-      height: 18px;
-      background: linear-gradient(135deg, var(--wax-light), #113830);
-      clip-path: polygon(10% 0%, 95% 20%, 75% 100%, 0% 70%);
-      z-index: 8;
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    .envelope-wrap.broken .wax-seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.6);
-      pointer-events: none;
-    }
-
-    .envelope-wrap.broken .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
-    .envelope-wrap.broken .envelope-letter-peek {
-      transform: translateY(-96px);
-    }
-
-    .envelope-hint {
-      font-family: 'Marck Script', cursive;
-      font-size: 22px;
-      color: rgba(245, 239, 227, 0.82);
-    }
-
-    .letter-card {
-      width: 100%;
-      background: linear-gradient(180deg, rgba(255, 252, 246, 0.98) 0%, rgba(242, 233, 216, 0.98) 100%);
-      color: var(--ink);
-      border-radius: 4px;
-      padding: 28px 24px 24px;
-      text-align: left;
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
-      border: 6px solid #e6dbc5;
-      cursor: pointer;
-    }
-
-    .letter-to {
-      font-family: 'Marck Script', cursive;
-      font-size: 20px;
-      color: #6b533b;
-      margin-bottom: 6px;
-    }
-
-    .letter-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: #2c1e12;
-      margin-bottom: 16px;
-    }
-
-    .letter-body {
-      font-family: 'Marck Script', cursive;
-      font-size: 21px;
-      line-height: 1.5;
-      color: #362617;
-      min-height: 165px;
-      white-space: pre-wrap;
-      margin-bottom: 18px;
-    }
-
-    .polaroid-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 8px;
-      margin-bottom: 14px;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .polaroid-row.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .polaroid {
-      background: #fff;
-      padding: 7px 7px 14px;
-      box-shadow: 0 8px 18px rgba(40, 26, 12, 0.2);
-      text-align: center;
-      border-radius: 2px;
-    }
-
-    .polaroid img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      display: block;
-      background: #e6dac6;
-    }
-
-    .polaroid span {
-      display: block;
-      margin-top: 7px;
-      font-family: 'Marck Script', cursive;
-      font-size: 15px;
-      color: #4b3928;
-    }
-
-    .letter-sign {
-      text-align: right;
-      font-family: 'Marck Script', cursive;
-      font-size: 23px;
-      color: #2f2114;
-      opacity: 0;
-      transition: opacity 0.7s ease 0.2s;
-    }
-
-    .letter-sign.show {
-      opacity: 1;
-    }
-
-    .letter-tap-hint {
-      font-size: 12px;
-      color: rgba(245, 239, 227, 0.55);
-      margin: 12px 0 18px;
-      min-height: 18px;
-    }
-
-    .choice-row {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .choice-row.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .choice-row .btn-gold {
-      flex: 1.3;
-      max-width: 220px;
-      padding: 15px 14px;
-    }
-
-    .choice-row .btn-outline {
-      flex: 1;
-      max-width: 170px;
-      padding: 15px 10px;
-      font-size: 11px;
-    }
-
-    .no-gone-msg {
-      margin-top: 12px;
-      min-height: 20px;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 18px;
-      color: rgba(240, 215, 168, 0.85);
-    }
-
-    .options-list {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 22px 0 24px;
-    }
-
-    .option-card {
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: 6px;
-      border: 1px solid rgba(240, 215, 168, 0.25);
-      background: rgba(24, 17, 11, 0.62);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .option-card.selected {
-      border-color: var(--gold);
-      background: rgba(68, 48, 28, 0.78);
-    }
-
-    .option-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      font-weight: 600;
-      color: var(--cream);
-    }
-
-    .option-desc {
-      font-size: 12px;
-      color: rgba(245, 239, 227, 0.65);
-    }
-
-    .option-radio {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(240, 215, 168, 0.5);
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      color: #21160c;
-    }
-
-    .option-card.selected .option-radio {
-      background: var(--gold);
-      border-color: var(--gold);
-    }
-
-    .wheel-highlight {
-      position: relative;
-      width: 100%;
-      max-width: 320px;
-      margin: 0 auto;
-    }
-
-    .wheel-highlight::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 52px;
-      transform: translateY(-50%);
-      border-top: 1px solid rgba(240, 215, 168, 0.45);
-      border-bottom: 1px solid rgba(240, 215, 168, 0.45);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .wheel-picker {
-      width: 100%;
-      max-width: 320px;
-      height: 180px;
-      margin: 22px auto 26px;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(to bottom, transparent, black 28%, black 72%, transparent);
-      mask-image: linear-gradient(to bottom, transparent, black 28%, black 72%, transparent);
-    }
-
-    .wheel-picker::-webkit-scrollbar {
-      display: none;
-    }
-
-    .wheel-spacer {
-      height: 64px;
-    }
-
-    .wheel-item {
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      scroll-snap-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
-      color: rgba(245, 239, 227, 0.45);
-      cursor: pointer;
-    }
-
-    .wheel-item.active {
-      color: var(--cream);
-      font-size: 26px;
-      font-weight: 700;
-    }
-
-    .halftone-frame {
-      width: min(86vw, 310px);
-      aspect-ratio: 1 / 1.08;
-      border: 1px solid rgba(240, 215, 168, 0.28);
-      background: #0d0906;
-      padding: 8px;
-      margin: 8px auto 12px;
-    }
-
-    #halftoneCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .snow-counter {
-      font-family: 'Marck Script', cursive;
-      font-size: 19px;
-      color: rgba(245, 239, 227, 0.85);
-      margin-bottom: 14px;
-    }
-
-    .final-card {
-      width: 100%;
-      padding: 20px 18px;
-      border: 1px solid rgba(240, 215, 168, 0.28);
-      background: rgba(20, 14, 9, 0.65);
-      margin-bottom: 16px;
-    }
-
-    .final-card .serif-title {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    .date-badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border: 1px solid rgba(240, 215, 168, 0.5);
-      color: var(--gold);
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .final-activity {
-      font-size: 13px;
-      color: rgba(245, 239, 227, 0.72);
-    }
-
-    .final-actions {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .final-actions .btn-gold,
-    .final-actions .btn-outline {
-      max-width: 100%;
-    }
-
-    .reply-toggle {
-      background: none;
-      border: none;
-      color: rgba(245, 239, 227, 0.78);
-      font-size: 13px;
-      cursor: pointer;
-      padding: 8px;
-      text-decoration: underline;
-    }
-
-    .reply-box {
-      display: none;
-      width: 100%;
-      margin-top: 8px;
-      gap: 10px;
-      flex-direction: column;
-    }
-
-    .reply-box.open {
-      display: flex;
-    }
-
-    .reply-box textarea {
-      width: 100%;
-      min-height: 82px;
-      padding: 12px 14px;
-      border-radius: 4px;
-      border: 1px solid rgba(240, 215, 168, 0.45);
-      background: rgba(15, 11, 7, 0.78);
-      color: var(--cream);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .reply-status {
-      font-size: 13px;
-      color: var(--gold);
-      margin-top: 6px;
-      min-height: 20px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(34, 24, 15, 0.95);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 100;
-      transition: all 0.3s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    :root { --bg-dark:#0e0a07; --gold:#f0d7a8; --cream:#f5efe3; --ink:#322417; --wax:#1d574b; --wax-light:#2b7a69; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html, body { width:100%; min-height:100vh; overflow-x:hidden; background:radial-gradient(circle at 50% 62%, rgba(168,114,52,.36) 0%, rgba(28,19,12,.94) 55%, #090604 100%); background-color:var(--bg-dark); color:var(--cream); font-family:'Montserrat',system-ui,sans-serif; }
+    #snowCanvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+    .music-fab { position:fixed; top:16px; right:16px; z-index:50; display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:rgba(24,17,11,.85); border:1px solid rgba(240,215,168,.45); color:var(--gold); font-size:12px; cursor:pointer; }
+    .music-fab .dot { width:8px; height:8px; border-radius:50%; background:#888; }
+    .music-fab.playing .dot { background:var(--gold); box-shadow:0 0 8px var(--gold); }
+    .app { position:relative; z-index:2; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px 40px; }
+    .screen { display:none; width:100%; max-width:440px; flex-direction:column; align-items:center; text-align:center; }
+    .screen.active { display:flex; }
+    .serif-title { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; color:var(--cream); line-height:1.18; }
+    .btn-gold { width:100%; max-width:280px; padding:15px 24px; border:none; border-radius:4px; background:linear-gradient(180deg,#f3dcaf 0%,#e4c68e 100%); color:#21160c; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+    .btn-outline { width:100%; max-width:280px; padding:14px 24px; border:1px solid rgba(240,215,168,.45); border-radius:4px; background:rgba(20,14,9,.6); color:var(--cream); font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+    .intro-sub { font-family:'Cormorant Garamond',serif; font-size:18px; color:rgba(245,239,227,.72); margin:12px 0; }
+    .intro-input { width:100%; max-width:300px; padding:14px 16px; border-radius:4px; border:1px solid rgba(240,215,168,.45); background:rgba(15,11,7,.75); color:var(--cream); font-size:16px; text-align:center; margin-bottom:18px; }
+    .greeting-name { font-family:'Marck Script',cursive; font-size:52px; margin-bottom:8px; }
+    .greeting-sub { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:24px; color:rgba(245,239,227,.8); }
+    .envelope-wrap { position:relative; width:min(88vw,340px); height:215px; margin:20px auto 24px; cursor:pointer; }
+    .envelope-back { position:absolute; inset:0; background:#efe4ce; border-radius:6px; }
+    .envelope-flap { position:absolute; top:0; left:0; right:0; height:122px; background:#e7d9bf; clip-path:polygon(0 0,100% 0,50% 100%); transition:transform .7s ease; transform-origin:top center; }
+    .envelope-wrap.broken .envelope-flap { transform:rotateX(180deg); }
+    .envelope-label { position:absolute; left:50%; bottom:24px; transform:translateX(-50%); font-family:'Marck Script',cursive; font-size:28px; color:#3a2b1d; }
+    .wax-seal { position:absolute; left:50%; top:100px; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:var(--wax); display:grid; place-items:center; color:#f3e4c3; font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; }
+    .envelope-wrap.broken .wax-seal { opacity:0; }
+    .letter-card { width:100%; background:#fbf7ef; color:var(--ink); border-radius:4px; padding:24px 20px; text-align:left; border:6px solid #e6dbc5; cursor:pointer; }
+    .letter-heading { font-family:'Cormorant Garamond',serif; font-size:28px; margin-bottom:12px; }
+    .letter-body { font-family:'Marck Script',cursive; font-size:20px; line-height:1.45; white-space:pre-wrap; margin-bottom:16px; }
+    .polaroid-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    .polaroid { background:#fff; padding:6px 6px 12px; text-align:center; }
+    .polaroid img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+    .choice-row { display:flex; gap:12px; width:100%; justify-content:center; margin-top:16px; }
+    .options-list { width:100%; display:flex; flex-direction:column; gap:10px; margin:18px 0; }
+    .option-card { width:100%; padding:14px 16px; border-radius:6px; border:1px solid rgba(240,215,168,.3); background:rgba(24,17,11,.7); color:var(--cream); display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+    .option-card.selected { border-color:var(--gold); background:rgba(68,48,28,.85); }
+    .halftone-frame { width:min(86vw,310px); aspect-ratio:1/1.08; border:1px solid rgba(240,215,168,.3); background:#0d0906; padding:8px; margin-bottom:14px; }
+    #halftoneCanvas { width:100%; height:100%; display:block; }
+    .final-card { width:100%; padding:18px; border:1px solid rgba(240,215,168,.3); background:rgba(20,14,9,.7); margin-bottom:14px; }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#22180f; border:1px solid var(--gold); color:var(--gold); padding:10px 18px; border-radius:999px; font-size:13px; opacity:0; transition:opacity .25s; z-index:100; }
+    .toast.show { opacity:1; }
   </style>
 </head>
 <body>
   <canvas id="snowCanvas"></canvas>
-
-  <button type="button" class="music-fab" id="musicFab">
-    <span class="dot"></span>
-    <span id="musicFabText">Музыка</span>
-  </button>
+  <button type="button" class="music-fab" id="musicFab"><span class="dot"></span><span id="musicFabText">Музыка</span></button>
 
   <main class="app">
     <section class="screen active" id="screen-intro">
-      <h1 class="serif-title">Эта эмоция только<br>для одного человека</h1>
+      <h1 class="serif-title" style="font-size:32px;">Эта эмоция только<br>для одного человека</h1>
       <p class="intro-sub">Кто ты для меня?</p>
-      <input type="text" class="intro-input" id="roleInput" value="Любимая" autocomplete="off" />
+      <input type="text" class="intro-input" id="roleInput" value="Любимая" />
       <button type="button" class="btn-gold" id="openIntroBtn">ОТКРЫТЬ</button>
     </section>
 
@@ -736,130 +69,47 @@
     <section class="screen" id="screen-envelope">
       <div class="envelope-wrap" id="envelopeWrap">
         <div class="envelope-back"></div>
-        <div class="envelope-letter-peek"></div>
-        <div class="envelope-front"></div>
-        <div class="envelope-bottom"></div>
         <div class="envelope-flap"></div>
         <div class="envelope-label" id="envelopeLabel">Любимая</div>
-        <div class="wax-seal" id="waxSeal">Д</div>
+        <div class="wax-seal">Д</div>
       </div>
-      <div class="envelope-hint" id="envelopeHint">сломай печать</div>
+      <p class="intro-sub" id="envelopeHint">сломай печать</p>
     </section>
 
     <section class="screen" id="screen-letter">
       <article class="letter-card" id="letterCard">
-        <div class="letter-to">Любимая, это тебе</div>
         <h2 class="letter-heading">С Новым годом</h2>
         <div class="letter-body" id="letterBody"></div>
-
-        <div class="polaroid-row" id="polaroidRow">
-          <figure class="polaroid">
-            <img src="1.jpg" alt="Наш момент" onerror="this.src='photos/1.jpg'" />
-            <span>наши тёплые дни</span>
-          </figure>
-          <figure class="polaroid">
-            <img src="2.jpg" alt="Наша история" onerror="this.src='photos/2.jpg'" />
-            <span>ты — моё чудо</span>
-          </figure>
+        <div class="polaroid-row">
+          <figure class="polaroid"><img src="1.jpg" alt="1" /><figcaption>наши тёплые дни</figcaption></figure>
+          <figure class="polaroid"><img src="2.jpg" alt="2" /><figcaption>ты — моё чудо</figcaption></figure>
         </div>
-
-        <div class="letter-sign" id="letterSign">твой Дима</div>
+        <div style="text-align:right;font-family:'Marck Script',cursive;font-size:22px;">твой Дима</div>
       </article>
-
-      <div class="letter-tap-hint" id="letterTapHint">коснись листа — покажу всё сразу</div>
-
-      <div class="choice-row" id="choiceRow">
+      <div class="choice-row">
         <button type="button" class="btn-gold" id="yesBtn">ВСТРЕЧУ</button>
         <button type="button" class="btn-outline" id="noBtn">НЕТ</button>
       </div>
-      <div class="no-gone-msg" id="noGoneMsg"></div>
+      <p class="intro-sub" id="noGoneMsg"></p>
     </section>
 
     <section class="screen" id="screen-plan">
-      <h2 class="serif-title" style="font-size: 32px;">Что будем делать?</h2>
-      <div class="options-list" id="optionsList">
-        <button type="button" class="option-card selected" data-plan="Встретить под ёлкой">
-          <div>
-            <div class="option-title">Встретить под ёлкой</div>
-            <div class="option-desc">и ничего не загадывать</div>
-          </div>
-          <span class="option-radio">✓</span>
-        </button>
-
-        <button type="button" class="option-card" data-plan="Каток и какао">
-          <div>
-            <div class="option-title">Каток и какао</div>
-            <div class="option-desc">держу крепко</div>
-          </div>
-          <span class="option-radio"></span>
-        </button>
-
-        <button type="button" class="option-card" data-plan="Смотреть салют">
-          <div>
-            <div class="option-title">Смотреть салют</div>
-            <div class="option-desc">плед беру я</div>
-          </div>
-          <span class="option-radio"></span>
-        </button>
+      <h2 class="serif-title" style="font-size:32px;">Что будем делать?</h2>
+      <div class="options-list">
+        <button type="button" class="option-card selected" data-plan="Встретить под ёлкой"><span>Встретить под ёлкой</span><span>✓</span></button>
+        <button type="button" class="option-card" data-plan="Каток и какао"><span>Каток и какао</span><span></span></button>
+        <button type="button" class="option-card" data-plan="Смотреть салют"><span>Смотреть салют</span><span></span></button>
       </div>
       <button type="button" class="btn-gold" id="planNextBtn">ДАЛЬШЕ</button>
     </section>
 
-    <section class="screen" id="screen-date">
-      <h2 class="serif-title" style="font-size: 34px;">Когда?</h2>
-      <div class="wheel-highlight">
-        <div class="wheel-picker" id="dateWheel">
-          <div class="wheel-spacer"></div>
-          <div class="wheel-item" data-val="ср, 30 декабря">30 декабря</div>
-          <div class="wheel-item active" data-val="чт, 31 декабря">31 декабря</div>
-          <div class="wheel-item" data-val="пт, 1 января">1 января</div>
-          <div class="wheel-item" data-val="сб, 2 января">2 января</div>
-          <div class="wheel-spacer"></div>
-        </div>
-      </div>
-      <button type="button" class="btn-gold" id="dateNextBtn">ДАЛЬШЕ</button>
-    </section>
-
-    <section class="screen" id="screen-time">
-      <h2 class="serif-title" style="font-size: 34px;">Во сколько?</h2>
-      <div class="wheel-highlight">
-        <div class="wheel-picker" id="timeWheel">
-          <div class="wheel-spacer"></div>
-          <div class="wheel-item" data-val="17:00">17:00</div>
-          <div class="wheel-item" data-val="18:30">18:30</div>
-          <div class="wheel-item active" data-val="19:00">19:00</div>
-          <div class="wheel-item" data-val="20:30">20:30</div>
-          <div class="wheel-item" data-val="22:00">22:00</div>
-          <div class="wheel-item" data-val="23:30">23:30</div>
-          <div class="wheel-spacer"></div>
-        </div>
-      </div>
-      <button type="button" class="btn-gold" id="timeDoneBtn">ГОТОВО</button>
-    </section>
-
     <section class="screen" id="screen-final">
-      <div class="halftone-frame">
-        <canvas id="halftoneCanvas"></canvas>
-      </div>
-      <div class="snow-counter" id="snowCounter">Снежинок: 1 000. Желание одно</div>
-
+      <div class="halftone-frame"><canvas id="halftoneCanvas"></canvas></div>
       <div class="final-card">
-        <h2 class="serif-title">Желание<br>уже сбылось</h2>
-        <div class="date-badge" id="finalDateBadge">чт, 31 декабря · 19:00</div>
-        <div class="final-activity" id="finalActivity">Встретить под ёлкой</div>
+        <h2 class="serif-title" style="font-size:30px;">Желание уже сбылось</h2>
+        <p class="intro-sub" id="finalActivity">Встретить под ёлкой</p>
       </div>
-
-      <div class="final-actions">
-        <button type="button" class="btn-gold" id="shareBtn">ПОДЕЛИТЬСЯ</button>
-        <button type="button" class="btn-outline" id="saveCardBtn">СОХРАНИТЬ СЕБЕ</button>
-      </div>
-
-      <button type="button" class="reply-toggle" id="replyToggleBtn">Написать пару слов в ответ</button>
-      <div class="reply-box" id="replyBox">
-        <textarea id="replyTextarea" placeholder="Напиши пару слов Диме..."></textarea>
-        <button type="button" class="btn-gold" id="sendReplyBtn" style="max-width:100%;">ОТПРАВИТЬ</button>
-      </div>
-      <div class="reply-status" id="replyStatus"></div>
+      <button type="button" class="btn-gold" id="shareBtn">ПОДЕЛИТЬСЯ</button>
     </section>
   </main>
 
@@ -868,407 +118,103 @@
   <script>
     (function () {
       const $ = (id) => document.getElementById(id);
+      const state = { name: "Любимая", plan: "Встретить под ёлкой" };
 
-      function showToast(text) {
-        const toast = $("toast");
-        if (!toast) return;
-        toast.textContent = text;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2600);
+      function toast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2400);
       }
 
       function showScreen(id) {
         document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-        const target = $(id);
-        if (target) target.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        $(id).classList.add("active");
       }
 
-      // Снег
-      const snowCanvas = $("snowCanvas");
-      const sCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
-      let flakes = [];
-
-      function resizeSnow() {
-        if (!snowCanvas) return;
-        snowCanvas.width = window.innerWidth;
-        snowCanvas.height = window.innerHeight;
-      }
-
-      if (snowCanvas && sCtx) {
-        resizeSnow();
-        window.addEventListener("resize", resizeSnow);
-        for (let i = 0; i < 60; i++) {
-          flakes.push({
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
-            r: Math.random() * 2.2 + 0.7,
-            speedY: Math.random() * 0.8 + 0.3,
-            speedX: (Math.random() - 0.5) * 0.35,
-            alpha: Math.random() * 0.6 + 0.25,
-            gold: Math.random() < 0.25
-          });
+      const audio = new Audio("vals.m4a");
+      audio.loop = true;
+      function toggleAudio() {
+        if (audio.paused) {
+          audio.play().then(() => {
+            $("musicFab").classList.add("playing");
+            $("musicFabText").textContent = "Пауза";
+          }).catch(() => toast("Не удалось запустить vals.m4a"));
+        } else {
+          audio.pause();
+          $("musicFab").classList.remove("playing");
+          $("musicFabText").textContent = "Музыка";
         }
-        (function animateSnow() {
-          sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-          for (const f of flakes) {
-            f.y += f.speedY;
-            f.x += f.speedX;
-            if (f.y > snowCanvas.height + 6) f.y = -6;
-            if (f.x > snowCanvas.width + 6) f.x = -6;
-            if (f.x < -6) f.x = snowCanvas.width + 6;
-            sCtx.beginPath();
-            sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            sCtx.fillStyle = f.gold ? `rgba(240, 215, 168, ${f.alpha})` : `rgba(255, 255, 255, ${f.alpha})`;
-            sCtx.fill();
-          }
-          requestAnimationFrame(animateSnow);
-        })();
       }
+      $("musicFab").addEventListener("click", toggleAudio);
 
-      // Аудио с перебором путей и форматов
-      const audioSources = ["vals.m4a", "vals.mp3", "music/vals.m4a", "music/vals.mp3"];
-      let audioIndex = 0;
-      const bgAudio = new Audio();
-      bgAudio.loop = true;
-      bgAudio.preload = "auto";
-      bgAudio.src = audioSources[0];
+      $("openIntroBtn").addEventListener("click", () => {
+        state.name = $("roleInput").value.trim() || "Любимая";
+        $("greetingName").textContent = state.name;
+        $("envelopeLabel").textContent = state.name;
+        if (audio.paused) toggleAudio();
+        showScreen("screen-greeting");
+        setTimeout(() => showScreen("screen-envelope"), 1200);
+      });
 
-      const musicFab = $("musicFab");
-      const musicFabText = $("musicFabText");
-      let musicWanted = false;
+      $("envelopeWrap").addEventListener("click", () => {
+        $("envelopeWrap").classList.add("broken");
+        $("envelopeHint").textContent = "открываю...";
+        setTimeout(() => {
+          showScreen("screen-letter");
+          $("letterBody").textContent = "С наступающим Новым годом, " + state.name + "!\n\nПод бой курантов я загадываю только одно желание — быть рядом с тобой.\n\nВстретишь Новый год со мной?";
+        }, 700);
+      });
 
-      function updateMusicUI() {
-        const playing = !bgAudio.paused;
-        if (musicFab) musicFab.classList.toggle("playing", playing);
-        if (musicFabText) musicFabText.textContent = playing ? "Пауза" : "Музыка";
-      }
-
-      bgAudio.addEventListener("error", () => {
-        audioIndex++;
-        if (audioIndex < audioSources.length) {
-          bgAudio.src = audioSources[audioIndex];
-          if (musicWanted) bgAudio.play().catch(() => {});
-        } else if (musicWanted) {
-          showToast("Аудио не найдено в репозитории");
+      let noClicks = 0;
+      $("noBtn").addEventListener("click", () => {
+        noClicks++;
+        if (noClicks < 3) {
+          $("noBtn").textContent = noClicks === 1 ? "ЁЛКА ЗА МЕНЯ" : "ПОДУМАЙ ЕЩЁ";
+        } else {
+          $("noBtn").style.display = "none";
+          $("noGoneMsg").textContent = "Кнопка «нет» не дожила до курантов";
         }
       });
 
-      bgAudio.addEventListener("play", updateMusicUI);
-      bgAudio.addEventListener("pause", updateMusicUI);
+      $("yesBtn").addEventListener("click", () => showScreen("screen-plan"));
 
-      function startMusic() {
-        musicWanted = true;
-        bgAudio.play().then(updateMusicUI).catch(() => {
-          updateMusicUI();
-        });
-      }
-
-      if (musicFab) {
-        musicFab.addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (bgAudio.paused) {
-            startMusic();
-          } else {
-            musicWanted = false;
-            bgAudio.pause();
-            updateMusicUI();
-          }
-        });
-      }
-
-      const state = {
-        name: "Любимая",
-        plan: "Встретить под ёлкой",
-        date: "чт, 31 декабря",
-        time: "19:00"
-      };
-
-      // Экран 1 -> 2 -> 3
-      const openIntroBtn = $("openIntroBtn");
-      if (openIntroBtn) {
-        openIntroBtn.addEventListener("click", () => {
-          const input = $("roleInput");
-          state.name = (input && input.value.trim()) || "Любимая";
-          if ($("greetingName")) $("greetingName").textContent = state.name;
-          if ($("envelopeLabel")) $("envelopeLabel").textContent = state.name;
-          startMusic();
-          showScreen("screen-greeting");
-          setTimeout(() => showScreen("screen-envelope"), 1500);
-        });
-      }
-
-      // Конверт
-      const envelopeWrap = $("envelopeWrap");
-      let envelopeOpened = false;
-      if (envelopeWrap) {
-        envelopeWrap.addEventListener("click", () => {
-          if (envelopeOpened) return;
-          envelopeOpened = true;
-          startMusic();
-          for (let i = 0; i < 10; i++) {
-            const shard = document.createElement("div");
-            shard.className = "shard";
-            envelopeWrap.appendChild(shard);
-            const angle = (Math.PI * 2 * i) / 10;
-            const dist = 55 + Math.random() * 60;
-            shard.animate([
-              { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
-              { opacity: 0, transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(0.5)` }
-            ], { duration: 700, fill: "forwards" });
-            setTimeout(() => shard.remove(), 750);
-          }
-          envelopeWrap.classList.add("broken");
-          if ($("envelopeHint")) $("envelopeHint").textContent = "открываю...";
-          setTimeout(() => {
-            showScreen("screen-letter");
-            startTyping();
-          }, 1300);
-        });
-      }
-
-      // Письмо
-      const letterFullText =
-        "С наступающим Новым годом, Любимая!
-
-" +
-        "Этот год стал особенным именно благодаря тебе. Спасибо за твою улыбку, заботу, тепло и каждый наш момент рядом.
-
-" +
-        "Под бой курантов я загадываю только одно желание — чтобы мы всегда были вместе и берегли друг друга.
-
-" +
-        "Встретишь Новый год со мной?";
-
-      let typingTimer = null;
-      let typingDone = false;
-
-      function finishTyping() {
-        if (typingDone) return;
-        typingDone = true;
-        clearInterval(typingTimer);
-        if ($("letterBody")) $("letterBody").textContent = letterFullText;
-        if ($("polaroidRow")) $("polaroidRow").classList.add("show");
-        if ($("letterSign")) $("letterSign").classList.add("show");
-        if ($("choiceRow")) $("choiceRow").classList.add("show");
-        if ($("letterTapHint")) $("letterTapHint").textContent = "";
-      }
-
-      function startTyping() {
-        if (typingDone) return;
-        let i = 0;
-        if ($("letterBody")) $("letterBody").textContent = "";
-        typingTimer = setInterval(() => {
-          i++;
-          if ($("letterBody")) $("letterBody").textContent = letterFullText.slice(0, i);
-          if (i >= letterFullText.length) finishTyping();
-        }, 28);
-      }
-
-      if ($("letterCard")) $("letterCard").addEventListener("click", finishTyping);
-
-      // Кнопки выбора
-      const noBtn = $("noBtn");
-      const noStages = ["ЁЛКА ЗА МЕНЯ", "Я ТРИ ГОДА ЖДАЛ", "ПОДУМАЙ ЕЩЁ"];
-      let noCount = 0;
-      if (noBtn) {
-        noBtn.addEventListener("click", () => {
-          if (noCount < noStages.length) {
-            noBtn.textContent = noStages[noCount];
-            noBtn.style.transform = `translate(${(noCount % 2 === 0 ? 1 : -1) * 14}px, ${8 + noCount * 6}px)`;
-            noCount++;
-          } else {
-            noBtn.style.display = "none";
-            if ($("noGoneMsg")) $("noGoneMsg").textContent = "Кнопка «нет» не дожила до курантов";
-          }
-        });
-      }
-
-      if ($("yesBtn")) {
-        $("yesBtn").addEventListener("click", () => showScreen("screen-plan"));
-      }
-
-      // План
       document.querySelectorAll(".option-card").forEach((card) => {
         card.addEventListener("click", () => {
           document.querySelectorAll(".option-card").forEach((c) => {
             c.classList.remove("selected");
-            c.querySelector(".option-radio").textContent = "";
+            c.lastElementChild.textContent = "";
           });
           card.classList.add("selected");
-          card.querySelector(".option-radio").textContent = "✓";
-          state.plan = card.dataset.plan || "Встретить под ёлкой";
+          card.lastElementChild.textContent = "✓";
+          state.plan = card.dataset.plan;
         });
       });
 
-      if ($("planNextBtn")) $("planNextBtn").addEventListener("click", () => showScreen("screen-date"));
-
-      // Барабаны
-      function setupWheel(wheelId, key) {
-        const wheel = $(wheelId);
-        if (!wheel) return;
-        const items = Array.from(wheel.querySelectorAll(".wheel-item"));
-        function updateActive() {
-          const center = wheel.scrollTop + wheel.clientHeight / 2;
-          let closest = items[0];
-          let minDist = Infinity;
-          items.forEach((item) => {
-            const dist = Math.abs(center - (item.offsetTop + item.offsetHeight / 2));
-            if (dist < minDist) {
-              minDist = dist;
-              closest = item;
-            }
-          });
-          items.forEach((i) => i.classList.remove("active"));
-          if (closest) {
-            closest.classList.add("active");
-            state[key] = closest.dataset.val;
-          }
-        }
-        wheel.addEventListener("scroll", updateActive, { passive: true });
-        items.forEach((item) => {
-          item.addEventListener("click", () => {
-            wheel.scrollTo({
-              top: item.offsetTop - wheel.clientHeight / 2 + item.offsetHeight / 2,
-              behavior: "smooth"
-            });
-          });
-        });
-      }
-
-      setupWheel("dateWheel", "date");
-      setupWheel("timeWheel", "time");
-
-      if ($("dateNextBtn")) $("dateNextBtn").addEventListener("click", () => showScreen("screen-time"));
-
-      if ($("timeDoneBtn")) {
-        $("timeDoneBtn").addEventListener("click", () => {
-          if ($("finalDateBadge")) $("finalDateBadge").textContent = `${state.date} · ${state.time}`;
-          if ($("finalActivity")) $("finalActivity").textContent = state.plan;
-          showScreen("screen-final");
-          runHalftonePortrait();
-          runSnowCounter();
-        });
-      }
-
-      function runSnowCounter() {
-        const target = 4697;
-        let current = 1000;
-        const el = $("snowCounter");
-        if (!el) return;
-        const timer = setInterval(() => {
-          current += 93;
-          if (current >= target) {
-            current = target;
-            clearInterval(timer);
-          }
-          el.textContent = `Снежинок: ${current.toLocaleString("ru-RU")}. Желание одно`;
-        }, 30);
-      }
-
-      function runHalftonePortrait() {
+      $("planNextBtn").addEventListener("click", () => {
+        $("finalActivity").textContent = state.plan;
+        showScreen("screen-final");
         const canvas = $("halftoneCanvas");
-        if (!canvas) return;
         const ctx = canvas.getContext("2d");
-        const W = 320;
-        const H = 345;
-        canvas.width = W;
-        canvas.height = H;
-        ctx.fillStyle = "#0d0906";
-        ctx.fillRect(0, 0, W, H);
+        canvas.width = 300;
+        canvas.height = 320;
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+        img.src = "her.jpg";
+      });
 
-        const sources = ["her.jpg", "her.png", "photos/her.jpg", "photos/her.png", "1.jpg", "photos/1.jpg"];
-        let idx = 0;
-
-        function tryLoad() {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = () => {
-            const off = document.createElement("canvas");
-            const step = 6;
-            const cols = Math.floor(W / step);
-            const rows = Math.floor(H / step);
-            off.width = cols;
-            off.height = rows;
-            const oCtx = off.getContext("2d");
-            const scale = Math.max(cols / img.width, rows / img.height);
-            const sw = cols / scale;
-            const sh = rows / scale;
-            oCtx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, cols, rows);
-            const data = oCtx.getImageData(0, 0, cols, rows).data;
-            let row = 0;
-            const reveal = setInterval(() => {
-              const endRow = Math.min(row + 2, rows);
-              for (let y = row; y < endRow; y++) {
-                for (let x = 0; x < cols; x++) {
-                  const i = (y * cols + x) * 4;
-                  const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-                  const r = lum * (step * 0.48);
-                  if (r > 0.35) {
-                    ctx.beginPath();
-                    ctx.arc(x * step + step / 2, y * step + step / 2, r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(245, 232, 206, ${0.35 + lum * 0.65})`;
-                    ctx.fill();
-                  }
-                }
-              }
-              row = endRow;
-              if (row >= rows) clearInterval(reveal);
-            }, 28);
-          };
-          img.onerror = () => {
-            idx++;
-            if (idx < sources.length) tryLoad();
-          };
-          img.src = sources[idx];
+      $("shareBtn").addEventListener("click", async () => {
+        const text = "Мы встречаем Новый год: " + state.plan;
+        if (navigator.share) {
+          try { await navigator.share({ title: "С Новым годом", text, url: location.href }); return; } catch (_) {}
         }
-
-        tryLoad();
-      }
-
-      if ($("shareBtn")) {
-        $("shareBtn").addEventListener("click", async () => {
-          const text = `Мы встречаем Новый год: ${state.date} · ${state.time} — ${state.plan}`;
-          if (navigator.share) {
-            try { await navigator.share({ title: "С Новым годом, Любимая", text, url: location.href }); return; } catch (e) {}
-          }
-          if (navigator.clipboard) {
-            await navigator.clipboard.writeText(location.href);
-            showToast("Ссылка скопирована");
-          }
-        });
-      }
-
-      if ($("saveCardBtn")) {
-        $("saveCardBtn").addEventListener("click", () => {
-          const canvas = $("halftoneCanvas");
-          if (!canvas) return;
-          const link = document.createElement("a");
-          link.download = "new-year-wish.png";
-          link.href = canvas.toDataURL("image/png");
-          link.click();
-          showToast("Открытка сохранена");
-        });
-      }
-
-      if ($("replyToggleBtn")) {
-        $("replyToggleBtn").addEventListener("click", () => {
-          if ($("replyBox")) $("replyBox").classList.toggle("open");
-        });
-      }
-
-      if ($("sendReplyBtn")) {
-        $("sendReplyBtn").addEventListener("click", () => {
-          const msg = ($("replyTextarea") && $("replyTextarea").value.trim()) || "";
-          if (!msg) {
-            showToast("Напиши хотя бы пару слов");
-            return;
-          }
-          if ($("replyBox")) $("replyBox").classList.remove("open");
-          if ($("replyStatus")) $("replyStatus").textContent = "Ответ отправлен. Передам его Диме.";
-          showToast("Ответ сохранён");
-        });
-      }
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(location.href);
+          toast("Ссылка скопирована");
+        }
+      });
     })();
   </script>
 </body>
