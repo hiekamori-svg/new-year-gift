@@ -988,7 +988,9 @@
 
   <!-- Используем старое название аудиофайла с запасным путём -->
   <audio id="bgAudio" loop preload="auto">
+    <source src="vals.m4a" type="audio/mp4" />
     <source src="vals.mp3" type="audio/mpeg" />
+    <source src="music/vals.m4a" type="audio/mp4" />
     <source src="music/vals.mp3" type="audio/mpeg" />
   </audio>
 
@@ -1304,7 +1306,7 @@
       ctx.fillRect(0, 0, W, H);
 
       // Пробуем старое название файла her.png, затем запасные
-      const sources = ["her.png", "photos/her.png", "1.jpg", "photos/1.jpg"];
+      const sources = ["her.jpg", "her.png", "photos/her.jpg", "photos/her.png", "1.jpg", "photos/1.jpg"];
       let idx = 0;
 
       function tryLoad() {
