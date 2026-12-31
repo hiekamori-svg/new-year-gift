@@ -3,18 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>С Новым годом, Любимая ✨</title>
+  <title>С Новым годом, Любимая</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Marck+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #0e0a07;
-      --bg-glow: #4a3117;
       --gold: #f0d7a8;
-      --gold-dark: #b89154;
       --cream: #f5efe3;
-      --cream-shadow: #dfd3be;
       --ink: #322417;
       --wax: #1d574b;
       --wax-light: #2b7a69;
@@ -46,7 +43,6 @@
       z-index: 1;
     }
 
-    /* Плавающая кнопка музыки */
     .music-fab {
       position: fixed;
       top: 16px;
@@ -57,18 +53,13 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(24, 17, 11, 0.72);
-      border: 1px solid rgba(240, 215, 168, 0.35);
+      background: rgba(24, 17, 11, 0.78);
+      border: 1px solid rgba(240, 215, 168, 0.4);
       color: var(--gold);
       font-size: 12px;
       font-weight: 500;
       backdrop-filter: blur(8px);
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .music-fab:active {
-      transform: scale(0.95);
     }
 
     .music-fab .dot {
@@ -101,7 +92,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      animation: fadeUp 0.6s ease both;
+      animation: fadeUp 0.55s ease both;
     }
 
     .screen.active {
@@ -109,7 +100,7 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -117,13 +108,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
       color: var(--cream);
-      letter-spacing: 0.01em;
       line-height: 1.18;
-    }
-
-    .script-text {
-      font-family: 'Marck Script', cursive;
-      font-weight: 400;
     }
 
     .btn-gold {
@@ -140,8 +125,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .btn-gold:active {
@@ -162,11 +146,8 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: all 0.25s ease;
     }
 
-    /* ЭКРАН 1: Вход */
     #screen-intro .serif-title {
       font-size: clamp(28px, 7.5vw, 36px);
       margin-bottom: 18px;
@@ -187,30 +168,17 @@
       border: 1px solid rgba(240, 215, 168, 0.45);
       background: rgba(15, 11, 7, 0.68);
       color: var(--cream);
-      font-family: 'Montserrat', sans-serif;
       font-size: 16px;
       text-align: center;
       outline: none;
       margin-bottom: 20px;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .intro-input::placeholder {
-      color: rgba(245, 239, 227, 0.35);
-    }
-
-    .intro-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 18px rgba(240, 215, 168, 0.22);
-    }
-
-    /* ЭКРАН 2: Приветствие */
     #screen-greeting .greeting-name {
       font-family: 'Marck Script', cursive;
       font-size: clamp(46px, 12vw, 60px);
       color: var(--cream);
       margin-bottom: 10px;
-      text-shadow: 0 0 24px rgba(240, 215, 168, 0.4);
     }
 
     #screen-greeting .greeting-sub {
@@ -220,7 +188,6 @@
       color: rgba(245, 239, 227, 0.78);
     }
 
-    /* ЭКРАН 3: Конверт с сургучной печатью */
     .envelope-wrap {
       position: relative;
       width: min(88vw, 340px);
@@ -236,7 +203,6 @@
       background: linear-gradient(180deg, #e7dac2 0%, #f4ede0 100%);
       border-radius: 6px;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
-      overflow: visible;
     }
 
     .envelope-letter-peek {
@@ -247,15 +213,8 @@
       bottom: 12px;
       background: #fbf7ef;
       border-radius: 4px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
       z-index: 2;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 22px,
-        rgba(180, 155, 120, 0.22) 23px
-      );
     }
 
     .envelope-front {
@@ -290,7 +249,6 @@
       background: linear-gradient(0deg, #efe4ce 0%, #f8f2e6 100%);
       clip-path: polygon(0 100%, 50% 48%, 100% 100%);
       border-radius: 0 0 6px 6px;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
       pointer-events: none;
     }
 
@@ -305,7 +263,6 @@
       transform-origin: top center;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, z-index 0.1s 0.45s;
       z-index: 5;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
       pointer-events: none;
     }
 
@@ -324,22 +281,6 @@
       white-space: nowrap;
     }
 
-    .envelope-stamp {
-      position: absolute;
-      right: 22px;
-      bottom: 18px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px dashed rgba(90, 68, 42, 0.45);
-      z-index: 6;
-      display: grid;
-      place-items: center;
-      color: rgba(90, 68, 42, 0.65);
-      font-size: 16px;
-      pointer-events: none;
-    }
-
     .wax-seal {
       position: absolute;
       left: 50%;
@@ -349,10 +290,6 @@
       height: 64px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #3a9480 0%, var(--wax) 65%, #113830 100%);
-      box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.42),
-        inset 0 2px 6px rgba(255, 255, 255, 0.28),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.4);
       z-index: 7;
       display: grid;
       place-items: center;
@@ -362,18 +299,6 @@
       font-weight: 700;
       border: 3px solid rgba(18, 56, 48, 0.85);
       transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .wax-seal::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border-radius: 50%;
-      border: 1px solid rgba(243, 228, 195, 0.35);
-    }
-
-    .envelope-wrap:active .wax-seal {
-      transform: translate(-50%, -50%) scale(0.92);
     }
 
     .shard {
@@ -408,21 +333,17 @@
       font-family: 'Marck Script', cursive;
       font-size: 22px;
       color: rgba(245, 239, 227, 0.82);
-      min-height: 28px;
     }
 
-    /* ЭКРАН 4: Письмо */
     .letter-card {
       width: 100%;
-      background:
-        linear-gradient(180deg, rgba(255, 252, 246, 0.98) 0%, rgba(242, 233, 216, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(255, 252, 246, 0.98) 0%, rgba(242, 233, 216, 0.98) 100%);
       color: var(--ink);
       border-radius: 4px;
       padding: 28px 24px 24px;
       text-align: left;
       box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
       border: 6px solid #e6dbc5;
-      position: relative;
       cursor: pointer;
     }
 
@@ -475,16 +396,12 @@
       border-radius: 2px;
     }
 
-    .polaroid:first-child { transform: rotate(-2.5deg); }
-    .polaroid:last-child { transform: rotate(2.5deg); }
-
     .polaroid img {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
       background: #e6dac6;
-      border-radius: 1px;
     }
 
     .polaroid span {
@@ -547,16 +464,14 @@
     }
 
     .no-gone-msg {
-      font-size: 13px;
-      color: rgba(240, 215, 168, 0.85);
       margin-top: 12px;
       min-height: 20px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 18px;
+      color: rgba(240, 215, 168, 0.85);
     }
 
-    /* ЭКРАН 5: Что будем делать */
     .options-list {
       width: 100%;
       display: flex;
@@ -576,14 +491,11 @@
       align-items: center;
       text-align: left;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: all 0.22s ease;
     }
 
     .option-card.selected {
       border-color: var(--gold);
       background: rgba(68, 48, 28, 0.78);
-      box-shadow: 0 0 22px rgba(240, 215, 168, 0.22);
     }
 
     .option-title {
@@ -591,7 +503,6 @@
       font-size: 21px;
       font-weight: 600;
       color: var(--cream);
-      margin-bottom: 2px;
     }
 
     .option-desc {
@@ -608,31 +519,11 @@
       place-items: center;
       font-size: 12px;
       color: #21160c;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
     }
 
     .option-card.selected .option-radio {
       background: var(--gold);
       border-color: var(--gold);
-    }
-
-    /* ЭКРАН 6 и 7: Барабан выбора даты и времени */
-    .wheel-picker {
-      width: 100%;
-      max-width: 320px;
-      height: 180px;
-      position: relative;
-      margin: 22px auto 26px;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(to bottom, transparent, black 28%, black 72%, transparent);
-      mask-image: linear-gradient(to bottom, transparent, black 28%, black 72%, transparent);
-    }
-
-    .wheel-picker::-webkit-scrollbar {
-      display: none;
     }
 
     .wheel-highlight {
@@ -656,6 +547,22 @@
       z-index: 2;
     }
 
+    .wheel-picker {
+      width: 100%;
+      max-width: 320px;
+      height: 180px;
+      margin: 22px auto 26px;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 28%, black 72%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, black 28%, black 72%, transparent);
+    }
+
+    .wheel-picker::-webkit-scrollbar {
+      display: none;
+    }
+
     .wheel-spacer {
       height: 64px;
     }
@@ -670,7 +577,6 @@
       font-size: 23px;
       color: rgba(245, 239, 227, 0.45);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .wheel-item.active {
@@ -679,7 +585,6 @@
       font-weight: 700;
     }
 
-    /* ЭКРАН 8: Финал с портретом из точек */
     .halftone-frame {
       width: min(86vw, 310px);
       aspect-ratio: 1 / 1.08;
@@ -687,8 +592,6 @@
       background: #0d0906;
       padding: 8px;
       margin: 8px auto 12px;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
-      position: relative;
     }
 
     #halftoneCanvas {
@@ -709,7 +612,6 @@
       padding: 20px 18px;
       border: 1px solid rgba(240, 215, 168, 0.28);
       background: rgba(20, 14, 9, 0.65);
-      backdrop-filter: blur(8px);
       margin-bottom: 16px;
     }
 
@@ -722,11 +624,8 @@
       display: inline-block;
       padding: 6px 16px;
       border: 1px solid rgba(240, 215, 168, 0.5);
-      border-radius: 2px;
       color: var(--gold);
       font-size: 14px;
-      letter-spacing: 0.04em;
-      transform: rotate(-1.5deg);
       margin-bottom: 10px;
     }
 
@@ -753,12 +652,10 @@
       background: none;
       border: none;
       color: rgba(245, 239, 227, 0.78);
-      font-family: 'Montserrat', sans-serif;
       font-size: 13px;
       cursor: pointer;
       padding: 8px;
       text-decoration: underline;
-      text-underline-offset: 4px;
     }
 
     .reply-box {
@@ -781,9 +678,7 @@
       border: 1px solid rgba(240, 215, 168, 0.45);
       background: rgba(15, 11, 7, 0.78);
       color: var(--cream);
-      font-family: 'Montserrat', sans-serif;
       font-size: 14px;
-      resize: vertical;
       outline: none;
     }
 
@@ -799,7 +694,7 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(34, 24, 15, 0.94);
+      background: rgba(34, 24, 15, 0.95);
       border: 1px solid var(--gold);
       color: var(--gold);
       padding: 10px 18px;
@@ -820,34 +715,24 @@
 <body>
   <canvas id="snowCanvas"></canvas>
 
-  <button type="button" class="music-fab" id="musicFab" aria-label="Включить или выключить музыку">
+  <button type="button" class="music-fab" id="musicFab">
     <span class="dot"></span>
     <span id="musicFabText">Музыка</span>
   </button>
 
   <main class="app">
-    <!-- 1. Экран входа -->
     <section class="screen active" id="screen-intro">
       <h1 class="serif-title">Эта эмоция только<br>для одного человека</h1>
       <p class="intro-sub">Кто ты для меня?</p>
-      <input
-        type="text"
-        class="intro-input"
-        id="roleInput"
-        value="Любимая"
-        placeholder="Напиши, кто ты..."
-        autocomplete="off"
-      />
+      <input type="text" class="intro-input" id="roleInput" value="Любимая" autocomplete="off" />
       <button type="button" class="btn-gold" id="openIntroBtn">ОТКРЫТЬ</button>
     </section>
 
-    <!-- 2. Приветствие -->
     <section class="screen" id="screen-greeting">
       <div class="greeting-name" id="greetingName">Любимая</div>
       <div class="greeting-sub">только не смейся...</div>
     </section>
 
-    <!-- 3. Конверт с печатью -->
     <section class="screen" id="screen-envelope">
       <div class="envelope-wrap" id="envelopeWrap">
         <div class="envelope-back"></div>
@@ -856,13 +741,11 @@
         <div class="envelope-bottom"></div>
         <div class="envelope-flap"></div>
         <div class="envelope-label" id="envelopeLabel">Любимая</div>
-        <div class="envelope-stamp">✦</div>
         <div class="wax-seal" id="waxSeal">Д</div>
       </div>
       <div class="envelope-hint" id="envelopeHint">сломай печать</div>
     </section>
 
-    <!-- 4. Письмо -->
     <section class="screen" id="screen-letter">
       <article class="letter-card" id="letterCard">
         <div class="letter-to">Любимая, это тебе</div>
@@ -886,13 +769,12 @@
       <div class="letter-tap-hint" id="letterTapHint">коснись листа — покажу всё сразу</div>
 
       <div class="choice-row" id="choiceRow">
-        <button type="button" class="btn-gold" id="yesBtn">ВСТРЕЧУ ★</button>
+        <button type="button" class="btn-gold" id="yesBtn">ВСТРЕЧУ</button>
         <button type="button" class="btn-outline" id="noBtn">НЕТ</button>
       </div>
       <div class="no-gone-msg" id="noGoneMsg"></div>
     </section>
 
-    <!-- 5. Что будем делать -->
     <section class="screen" id="screen-plan">
       <h2 class="serif-title" style="font-size: 32px;">Что будем делать?</h2>
       <div class="options-list" id="optionsList">
@@ -923,23 +805,21 @@
       <button type="button" class="btn-gold" id="planNextBtn">ДАЛЬШЕ</button>
     </section>
 
-    <!-- 6. Когда -->
     <section class="screen" id="screen-date">
       <h2 class="serif-title" style="font-size: 34px;">Когда?</h2>
       <div class="wheel-highlight">
         <div class="wheel-picker" id="dateWheel">
           <div class="wheel-spacer"></div>
-          <div class="wheel-item" data-val="ср, 30 декабря">30 декабря <small style="opacity:.6;margin-left:6px">ср</small></div>
-          <div class="wheel-item active" data-val="чт, 31 декабря">31 декабря <small style="opacity:.6;margin-left:6px">чт</small></div>
-          <div class="wheel-item" data-val="пт, 1 января">1 января <small style="opacity:.6;margin-left:6px">пт</small></div>
-          <div class="wheel-item" data-val="сб, 2 января">2 января <small style="opacity:.6;margin-left:6px">сб</small></div>
+          <div class="wheel-item" data-val="ср, 30 декабря">30 декабря</div>
+          <div class="wheel-item active" data-val="чт, 31 декабря">31 декабря</div>
+          <div class="wheel-item" data-val="пт, 1 января">1 января</div>
+          <div class="wheel-item" data-val="сб, 2 января">2 января</div>
           <div class="wheel-spacer"></div>
         </div>
       </div>
       <button type="button" class="btn-gold" id="dateNextBtn">ДАЛЬШЕ</button>
     </section>
 
-    <!-- 7. Во сколько -->
     <section class="screen" id="screen-time">
       <h2 class="serif-title" style="font-size: 34px;">Во сколько?</h2>
       <div class="wheel-highlight">
@@ -957,7 +837,6 @@
       <button type="button" class="btn-gold" id="timeDoneBtn">ГОТОВО</button>
     </section>
 
-    <!-- 8. Финал -->
     <section class="screen" id="screen-final">
       <div class="halftone-frame">
         <canvas id="halftoneCanvas"></canvas>
@@ -975,7 +854,7 @@
         <button type="button" class="btn-outline" id="saveCardBtn">СОХРАНИТЬ СЕБЕ</button>
       </div>
 
-      <button type="button" class="reply-toggle" id="replyToggleBtn">✉️ Написать пару слов в ответ</button>
+      <button type="button" class="reply-toggle" id="replyToggleBtn">Написать пару слов в ответ</button>
       <div class="reply-box" id="replyBox">
         <textarea id="replyTextarea" placeholder="Напиши пару слов Диме..."></textarea>
         <button type="button" class="btn-gold" id="sendReplyBtn" style="max-width:100%;">ОТПРАВИТЬ</button>
@@ -986,442 +865,411 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- Используем старое название аудиофайла с запасным путём -->
-  <audio id="bgAudio" loop preload="auto">
-    <source src="vals.m4a" type="audio/mp4" />
-    <source src="vals.mp3" type="audio/mpeg" />
-    <source src="music/vals.m4a" type="audio/mp4" />
-    <source src="music/vals.mp3" type="audio/mpeg" />
-  </audio>
-
   <script>
-    // ---------- Утилиты ----------
-    const $ = (id) => document.getElementById(id);
+    (function () {
+      const $ = (id) => document.getElementById(id);
 
-    function showToast(text) {
-      const toast = $("toast");
-      toast.textContent = text;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-      $(id).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // ---------- Снег и золотые искры ----------
-    const snowCanvas = $("snowCanvas");
-    const sCtx = snowCanvas.getContext("2d");
-    let flakes = [];
-
-    function resizeSnow() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-    }
-    resizeSnow();
-    window.addEventListener("resize", resizeSnow);
-
-    for (let i = 0; i < 65; i++) {
-      flakes.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 2.4 + 0.7,
-        speedY: Math.random() * 0.9 + 0.3,
-        speedX: (Math.random() - 0.5) * 0.4,
-        alpha: Math.random() * 0.65 + 0.25,
-        gold: Math.random() < 0.28
-      });
-    }
-
-    function animateSnow() {
-      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      for (const f of flakes) {
-        f.y += f.speedY;
-        f.x += f.speedX;
-        if (f.y > snowCanvas.height + 6) {
-          f.y = -6;
-          f.x = Math.random() * snowCanvas.width;
-        }
-        if (f.x > snowCanvas.width + 6) f.x = -6;
-        if (f.x < -6) f.x = snowCanvas.width + 6;
-
-        sCtx.beginPath();
-        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        sCtx.fillStyle = f.gold
-          ? `rgba(240, 215, 168, ${f.alpha})`
-          : `rgba(255, 255, 255, ${f.alpha})`;
-        sCtx.fill();
-      }
-      requestAnimationFrame(animateSnow);
-    }
-    animateSnow();
-
-    // ---------- Музыка ----------
-    const bgAudio = $("bgAudio");
-    const musicFab = $("musicFab");
-    const musicFabText = $("musicFabText");
-
-    function updateMusicUI() {
-      const isPlaying = !bgAudio.paused;
-      musicFab.classList.toggle("playing", isPlaying);
-      musicFabText.textContent = isPlaying ? "Пауза" : "Музыка";
-    }
-
-    function tryPlayMusic() {
-      bgAudio.play().then(updateMusicUI).catch(() => {});
-    }
-
-    musicFab.addEventListener("click", () => {
-      if (bgAudio.paused) {
-        tryPlayMusic();
-      } else {
-        bgAudio.pause();
-        updateMusicUI();
-      }
-    });
-
-    // ---------- Состояние ----------
-    const state = {
-      name: "Любимая",
-      plan: "Встретить под ёлкой",
-      date: "чт, 31 декабря",
-      time: "19:00"
-    };
-
-    // ---------- Экран 1 -> 2 -> 3 ----------
-    $("openIntroBtn").addEventListener("click", () => {
-      const val = $("roleInput").value.trim();
-      state.name = val || "Любимая";
-      $("greetingName").textContent = state.name;
-      $("envelopeLabel").textContent = state.name;
-      tryPlayMusic();
-      showScreen("screen-greeting");
-      setTimeout(() => showScreen("screen-envelope"), 1700);
-    });
-
-    // ---------- Экран 3: Взрыв сургучной печати ----------
-    const envelopeWrap = $("envelopeWrap");
-    let envelopeOpened = false;
-
-    function spawnShards() {
-      for (let i = 0; i < 10; i++) {
-        const shard = document.createElement("div");
-        shard.className = "shard";
-        envelopeWrap.appendChild(shard);
-
-        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
-        const dist = 55 + Math.random() * 65;
-        const tx = Math.cos(angle) * dist;
-        const ty = Math.sin(angle) * dist - 10;
-        const rot = (Math.random() - 0.5) * 320;
-
-        shard.animate(
-          [
-            { opacity: 1, transform: "translate(-50%, -50%) scale(1) rotate(0deg)" },
-            { opacity: 0, transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0.5) rotate(${rot}deg)` }
-          ],
-          { duration: 720, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
-        );
-        setTimeout(() => shard.remove(), 800);
-      }
-    }
-
-    envelopeWrap.addEventListener("click", () => {
-      if (envelopeOpened) return;
-      envelopeOpened = true;
-      tryPlayMusic();
-      spawnShards();
-      envelopeWrap.classList.add("broken");
-      $("envelopeHint").textContent = "открываю...";
-      setTimeout(() => {
-        showScreen("screen-letter");
-        startTyping();
-      }, 1500);
-    });
-
-    // ---------- Экран 4: Печать письма ----------
-    const letterFullText =
-      "С наступающим Новым годом, Любимая!
-
-" +
-      "Этот год стал особенным именно благодаря тебе. Спасибо за твою улыбку, заботу, тепло и каждый наш момент рядом.
-
-" +
-      "Под бой курантов я загадываю только одно желание — чтобы мы всегда были вместе и берегли друг друга.
-
-" +
-      "Встретишь Новый год со мной?";
-
-    const letterBody = $("letterBody");
-    let typingTimer = null;
-    let typingDone = false;
-
-    function finishTyping() {
-      if (typingDone) return;
-      typingDone = true;
-      clearInterval(typingTimer);
-      letterBody.textContent = letterFullText;
-      $("polaroidRow").classList.add("show");
-      $("letterSign").classList.add("show");
-      $("choiceRow").classList.add("show");
-      $("letterTapHint").textContent = "";
-    }
-
-    function startTyping() {
-      let i = 0;
-      letterBody.textContent = "";
-      typingTimer = setInterval(() => {
-        i++;
-        letterBody.textContent = letterFullText.slice(0, i);
-        if (i >= letterFullText.length) {
-          finishTyping();
-        }
-      }, 32);
-    }
-
-    $("letterCard").addEventListener("click", finishTyping);
-
-    // Убегающая кнопка «НЕТ»
-    const noBtn = $("noBtn");
-    const noStages = [
-      "ЁЛКА ЗА МЕНЯ",
-      "Я ТРИ ГОДА ЖДАЛ",
-      "ПОДУМАЙ ЕЩЁ"
-    ];
-    let noCount = 0;
-
-    noBtn.addEventListener("click", () => {
-      if (noCount < noStages.length) {
-        noBtn.textContent = noStages[noCount];
-        noBtn.style.transform = `translate(${(noCount % 2 === 0 ? 1 : -1) * 14}px, ${8 + noCount * 6}px) rotate(${(noCount % 2 === 0 ? 5 : -6)}deg)`;
-        noCount++;
-      } else {
-        noBtn.style.opacity = "0";
-        noBtn.style.transform = "scale(0.3) rotate(25deg)";
-        noBtn.style.pointerEvents = "none";
-        setTimeout(() => {
-          noBtn.style.display = "none";
-          $("noGoneMsg").textContent = "Кнопка «нет» не дожила до курантов";
-        }, 250);
-      }
-    });
-
-    $("yesBtn").addEventListener("click", () => {
-      showScreen("screen-plan");
-    });
-
-    // ---------- Экран 5: Выбор активности ----------
-    document.querySelectorAll(".option-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".option-card").forEach((c) => {
-          c.classList.remove("selected");
-          c.querySelector(".option-radio").textContent = "";
-        });
-        card.classList.add("selected");
-        card.querySelector(".option-radio").textContent = "✓";
-        state.plan = card.dataset.plan;
-      });
-    });
-
-    $("planNextBtn").addEventListener("click", () => showScreen("screen-date"));
-
-    // ---------- Экраны 6 и 7: Барабаны выбора ----------
-    function setupWheel(wheelId, key) {
-      const wheel = $(wheelId);
-      const items = Array.from(wheel.querySelectorAll(".wheel-item"));
-
-      function updateActive() {
-        const center = wheel.scrollTop + wheel.clientHeight / 2;
-        let closest = items[0];
-        let minDist = Infinity;
-        items.forEach((item) => {
-          const itemCenter = item.offsetTop + item.offsetHeight / 2;
-          const dist = Math.abs(center - itemCenter);
-          if (dist < minDist) {
-            minDist = dist;
-            closest = item;
-          }
-        });
-        items.forEach((i) => i.classList.remove("active"));
-        closest.classList.add("active");
-        state[key] = closest.dataset.val;
+      function showToast(text) {
+        const toast = $("toast");
+        if (!toast) return;
+        toast.textContent = text;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
       }
 
-      wheel.addEventListener("scroll", updateActive, { passive: true });
-      items.forEach((item) => {
-        item.addEventListener("click", () => {
-          wheel.scrollTo({
-            top: item.offsetTop - wheel.clientHeight / 2 + item.offsetHeight / 2,
-            behavior: "smooth"
+      function showScreen(id) {
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+        const target = $(id);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Снег
+      const snowCanvas = $("snowCanvas");
+      const sCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
+      let flakes = [];
+
+      function resizeSnow() {
+        if (!snowCanvas) return;
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+      }
+
+      if (snowCanvas && sCtx) {
+        resizeSnow();
+        window.addEventListener("resize", resizeSnow);
+        for (let i = 0; i < 60; i++) {
+          flakes.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 2.2 + 0.7,
+            speedY: Math.random() * 0.8 + 0.3,
+            speedX: (Math.random() - 0.5) * 0.35,
+            alpha: Math.random() * 0.6 + 0.25,
+            gold: Math.random() < 0.25
           });
-        });
-      });
-
-      // Изначально центрируем активный элемент
-      const initial = items.find((i) => i.classList.contains("active")) || items[0];
-      setTimeout(() => {
-        wheel.scrollTop = initial.offsetTop - wheel.clientHeight / 2 + initial.offsetHeight / 2;
-      }, 60);
-    }
-
-    setupWheel("dateWheel", "date");
-    setupWheel("timeWheel", "time");
-
-    $("dateNextBtn").addEventListener("click", () => showScreen("screen-time"));
-
-    $("timeDoneBtn").addEventListener("click", () => {
-      $("finalDateBadge").textContent = `${state.date} · ${state.time}`;
-      $("finalActivity").textContent = state.plan;
-      showScreen("screen-final");
-      runHalftonePortrait();
-      runSnowCounter();
-    });
-
-    // ---------- Экран 8: Счётчик снежинок и портрет из точек ----------
-    function runSnowCounter() {
-      const target = 4697;
-      let current = 1000;
-      const el = $("snowCounter");
-      const timer = setInterval(() => {
-        current += 93;
-        if (current >= target) {
-          current = target;
-          clearInterval(timer);
         }
-        el.textContent = `Снежинок: ${current.toLocaleString("ru-RU")}. Желание одно`;
-      }, 30);
-    }
-
-    function runHalftonePortrait() {
-      const canvas = $("halftoneCanvas");
-      const ctx = canvas.getContext("2d");
-      const W = 320;
-      const H = 345;
-      canvas.width = W;
-      canvas.height = H;
-
-      ctx.fillStyle = "#0d0906";
-      ctx.fillRect(0, 0, W, H);
-
-      // Пробуем старое название файла her.png, затем запасные
-      const sources = ["her.jpg", "her.png", "photos/her.jpg", "photos/her.png", "1.jpg", "photos/1.jpg"];
-      let idx = 0;
-
-      function tryLoad() {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => drawDotsFromImage(img);
-        img.onerror = () => {
-          idx++;
-          if (idx < sources.length) {
-            tryLoad();
-          } else {
-            drawFallbackHeart();
+        (function animateSnow() {
+          sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+          for (const f of flakes) {
+            f.y += f.speedY;
+            f.x += f.speedX;
+            if (f.y > snowCanvas.height + 6) f.y = -6;
+            if (f.x > snowCanvas.width + 6) f.x = -6;
+            if (f.x < -6) f.x = snowCanvas.width + 6;
+            sCtx.beginPath();
+            sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            sCtx.fillStyle = f.gold ? `rgba(240, 215, 168, ${f.alpha})` : `rgba(255, 255, 255, ${f.alpha})`;
+            sCtx.fill();
           }
-        };
-        img.src = sources[idx];
+          requestAnimationFrame(animateSnow);
+        })();
       }
 
-      function drawDotsFromImage(img) {
-        const off = document.createElement("canvas");
-        const step = 6;
-        const cols = Math.floor(W / step);
-        const rows = Math.floor(H / step);
-        off.width = cols;
-        off.height = rows;
-        const oCtx = off.getContext("2d");
+      // Аудио с перебором путей и форматов
+      const audioSources = ["vals.m4a", "vals.mp3", "music/vals.m4a", "music/vals.mp3"];
+      let audioIndex = 0;
+      const bgAudio = new Audio();
+      bgAudio.loop = true;
+      bgAudio.preload = "auto";
+      bgAudio.src = audioSources[0];
 
-        // Обрезаем по центру (cover)
-        const scale = Math.max(cols / img.width, rows / img.height);
-        const sw = cols / scale;
-        const sh = rows / scale;
-        const sx = (img.width - sw) / 2;
-        const sy = (img.height - sh) / 2;
-        oCtx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
+      const musicFab = $("musicFab");
+      const musicFabText = $("musicFabText");
+      let musicWanted = false;
 
-        const data = oCtx.getImageData(0, 0, cols, rows).data;
-        let row = 0;
+      function updateMusicUI() {
+        const playing = !bgAudio.paused;
+        if (musicFab) musicFab.classList.toggle("playing", playing);
+        if (musicFabText) musicFabText.textContent = playing ? "Пауза" : "Музыка";
+      }
 
-        const reveal = setInterval(() => {
-          const endRow = Math.min(row + 2, rows);
-          for (let y = row; y < endRow; y++) {
-            for (let x = 0; x < cols; x++) {
-              const i = (y * cols + x) * 4;
-              const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-              const r = lum * (step * 0.48);
-              if (r > 0.35) {
-                ctx.beginPath();
-                ctx.arc(x * step + step / 2, y * step + step / 2, r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(245, 232, 206, ${0.35 + lum * 0.65})`;
-                ctx.fill();
-              }
-            }
+      bgAudio.addEventListener("error", () => {
+        audioIndex++;
+        if (audioIndex < audioSources.length) {
+          bgAudio.src = audioSources[audioIndex];
+          if (musicWanted) bgAudio.play().catch(() => {});
+        } else if (musicWanted) {
+          showToast("Аудио не найдено в репозитории");
+        }
+      });
+
+      bgAudio.addEventListener("play", updateMusicUI);
+      bgAudio.addEventListener("pause", updateMusicUI);
+
+      function startMusic() {
+        musicWanted = true;
+        bgAudio.play().then(updateMusicUI).catch(() => {
+          updateMusicUI();
+        });
+      }
+
+      if (musicFab) {
+        musicFab.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (bgAudio.paused) {
+            startMusic();
+          } else {
+            musicWanted = false;
+            bgAudio.pause();
+            updateMusicUI();
           }
-          row = endRow;
-          if (row >= rows) clearInterval(reveal);
+        });
+      }
+
+      const state = {
+        name: "Любимая",
+        plan: "Встретить под ёлкой",
+        date: "чт, 31 декабря",
+        time: "19:00"
+      };
+
+      // Экран 1 -> 2 -> 3
+      const openIntroBtn = $("openIntroBtn");
+      if (openIntroBtn) {
+        openIntroBtn.addEventListener("click", () => {
+          const input = $("roleInput");
+          state.name = (input && input.value.trim()) || "Любимая";
+          if ($("greetingName")) $("greetingName").textContent = state.name;
+          if ($("envelopeLabel")) $("envelopeLabel").textContent = state.name;
+          startMusic();
+          showScreen("screen-greeting");
+          setTimeout(() => showScreen("screen-envelope"), 1500);
+        });
+      }
+
+      // Конверт
+      const envelopeWrap = $("envelopeWrap");
+      let envelopeOpened = false;
+      if (envelopeWrap) {
+        envelopeWrap.addEventListener("click", () => {
+          if (envelopeOpened) return;
+          envelopeOpened = true;
+          startMusic();
+          for (let i = 0; i < 10; i++) {
+            const shard = document.createElement("div");
+            shard.className = "shard";
+            envelopeWrap.appendChild(shard);
+            const angle = (Math.PI * 2 * i) / 10;
+            const dist = 55 + Math.random() * 60;
+            shard.animate([
+              { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
+              { opacity: 0, transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(0.5)` }
+            ], { duration: 700, fill: "forwards" });
+            setTimeout(() => shard.remove(), 750);
+          }
+          envelopeWrap.classList.add("broken");
+          if ($("envelopeHint")) $("envelopeHint").textContent = "открываю...";
+          setTimeout(() => {
+            showScreen("screen-letter");
+            startTyping();
+          }, 1300);
+        });
+      }
+
+      // Письмо
+      const letterFullText =
+        "С наступающим Новым годом, Любимая!
+
+" +
+        "Этот год стал особенным именно благодаря тебе. Спасибо за твою улыбку, заботу, тепло и каждый наш момент рядом.
+
+" +
+        "Под бой курантов я загадываю только одно желание — чтобы мы всегда были вместе и берегли друг друга.
+
+" +
+        "Встретишь Новый год со мной?";
+
+      let typingTimer = null;
+      let typingDone = false;
+
+      function finishTyping() {
+        if (typingDone) return;
+        typingDone = true;
+        clearInterval(typingTimer);
+        if ($("letterBody")) $("letterBody").textContent = letterFullText;
+        if ($("polaroidRow")) $("polaroidRow").classList.add("show");
+        if ($("letterSign")) $("letterSign").classList.add("show");
+        if ($("choiceRow")) $("choiceRow").classList.add("show");
+        if ($("letterTapHint")) $("letterTapHint").textContent = "";
+      }
+
+      function startTyping() {
+        if (typingDone) return;
+        let i = 0;
+        if ($("letterBody")) $("letterBody").textContent = "";
+        typingTimer = setInterval(() => {
+          i++;
+          if ($("letterBody")) $("letterBody").textContent = letterFullText.slice(0, i);
+          if (i >= letterFullText.length) finishTyping();
         }, 28);
       }
 
-      function drawFallbackHeart() {
-        const step = 8;
-        for (let y = 0; y < H; y += step) {
-          for (let x = 0; x < W; x += step) {
-            const nx = (x - W / 2) / 95;
-            const ny = -(y - H / 2) / 95;
-            const eq = Math.pow(nx * nx + ny * ny - 1, 3) - nx * nx * ny * ny * ny;
-            if (eq <= 0) {
-              ctx.beginPath();
-              ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-              ctx.fillStyle = "rgba(240, 215, 168, 0.85)";
-              ctx.fill();
+      if ($("letterCard")) $("letterCard").addEventListener("click", finishTyping);
+
+      // Кнопки выбора
+      const noBtn = $("noBtn");
+      const noStages = ["ЁЛКА ЗА МЕНЯ", "Я ТРИ ГОДА ЖДАЛ", "ПОДУМАЙ ЕЩЁ"];
+      let noCount = 0;
+      if (noBtn) {
+        noBtn.addEventListener("click", () => {
+          if (noCount < noStages.length) {
+            noBtn.textContent = noStages[noCount];
+            noBtn.style.transform = `translate(${(noCount % 2 === 0 ? 1 : -1) * 14}px, ${8 + noCount * 6}px)`;
+            noCount++;
+          } else {
+            noBtn.style.display = "none";
+            if ($("noGoneMsg")) $("noGoneMsg").textContent = "Кнопка «нет» не дожила до курантов";
+          }
+        });
+      }
+
+      if ($("yesBtn")) {
+        $("yesBtn").addEventListener("click", () => showScreen("screen-plan"));
+      }
+
+      // План
+      document.querySelectorAll(".option-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".option-card").forEach((c) => {
+            c.classList.remove("selected");
+            c.querySelector(".option-radio").textContent = "";
+          });
+          card.classList.add("selected");
+          card.querySelector(".option-radio").textContent = "✓";
+          state.plan = card.dataset.plan || "Встретить под ёлкой";
+        });
+      });
+
+      if ($("planNextBtn")) $("planNextBtn").addEventListener("click", () => showScreen("screen-date"));
+
+      // Барабаны
+      function setupWheel(wheelId, key) {
+        const wheel = $(wheelId);
+        if (!wheel) return;
+        const items = Array.from(wheel.querySelectorAll(".wheel-item"));
+        function updateActive() {
+          const center = wheel.scrollTop + wheel.clientHeight / 2;
+          let closest = items[0];
+          let minDist = Infinity;
+          items.forEach((item) => {
+            const dist = Math.abs(center - (item.offsetTop + item.offsetHeight / 2));
+            if (dist < minDist) {
+              minDist = dist;
+              closest = item;
             }
+          });
+          items.forEach((i) => i.classList.remove("active"));
+          if (closest) {
+            closest.classList.add("active");
+            state[key] = closest.dataset.val;
           }
         }
+        wheel.addEventListener("scroll", updateActive, { passive: true });
+        items.forEach((item) => {
+          item.addEventListener("click", () => {
+            wheel.scrollTo({
+              top: item.offsetTop - wheel.clientHeight / 2 + item.offsetHeight / 2,
+              behavior: "smooth"
+            });
+          });
+        });
       }
 
-      tryLoad();
-    }
+      setupWheel("dateWheel", "date");
+      setupWheel("timeWheel", "time");
 
-    // ---------- Поделиться / Сохранить / Ответ ----------
-    $("shareBtn").addEventListener("click", async () => {
-      const text = `Мы встречаем Новый год: ${state.date} · ${state.time} — ${state.plan} ✨`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "С Новым годом, Любимая", text, url: location.href });
-          return;
-        } catch (e) {}
+      if ($("dateNextBtn")) $("dateNextBtn").addEventListener("click", () => showScreen("screen-time"));
+
+      if ($("timeDoneBtn")) {
+        $("timeDoneBtn").addEventListener("click", () => {
+          if ($("finalDateBadge")) $("finalDateBadge").textContent = `${state.date} · ${state.time}`;
+          if ($("finalActivity")) $("finalActivity").textContent = state.plan;
+          showScreen("screen-final");
+          runHalftonePortrait();
+          runSnowCounter();
+        });
       }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(location.href);
-        showToast("Ссылка скопирована ✨");
+
+      function runSnowCounter() {
+        const target = 4697;
+        let current = 1000;
+        const el = $("snowCounter");
+        if (!el) return;
+        const timer = setInterval(() => {
+          current += 93;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = `Снежинок: ${current.toLocaleString("ru-RU")}. Желание одно`;
+        }, 30);
       }
-    });
 
-    $("saveCardBtn").addEventListener("click", () => {
-      const canvas = $("halftoneCanvas");
-      const link = document.createElement("a");
-      link.download = "new-year-wish.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      showToast("Открытка сохранена 💛");
-    });
+      function runHalftonePortrait() {
+        const canvas = $("halftoneCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = 320;
+        const H = 345;
+        canvas.width = W;
+        canvas.height = H;
+        ctx.fillStyle = "#0d0906";
+        ctx.fillRect(0, 0, W, H);
 
-    $("replyToggleBtn").addEventListener("click", () => {
-      $("replyBox").classList.toggle("open");
-    });
+        const sources = ["her.jpg", "her.png", "photos/her.jpg", "photos/her.png", "1.jpg", "photos/1.jpg"];
+        let idx = 0;
 
-    $("sendReplyBtn").addEventListener("click", () => {
-      const msg = $("replyTextarea").value.trim();
-      if (!msg) {
-        showToast("Напиши хотя бы пару слов");
-        return;
+        function tryLoad() {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            const off = document.createElement("canvas");
+            const step = 6;
+            const cols = Math.floor(W / step);
+            const rows = Math.floor(H / step);
+            off.width = cols;
+            off.height = rows;
+            const oCtx = off.getContext("2d");
+            const scale = Math.max(cols / img.width, rows / img.height);
+            const sw = cols / scale;
+            const sh = rows / scale;
+            oCtx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, cols, rows);
+            const data = oCtx.getImageData(0, 0, cols, rows).data;
+            let row = 0;
+            const reveal = setInterval(() => {
+              const endRow = Math.min(row + 2, rows);
+              for (let y = row; y < endRow; y++) {
+                for (let x = 0; x < cols; x++) {
+                  const i = (y * cols + x) * 4;
+                  const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+                  const r = lum * (step * 0.48);
+                  if (r > 0.35) {
+                    ctx.beginPath();
+                    ctx.arc(x * step + step / 2, y * step + step / 2, r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(245, 232, 206, ${0.35 + lum * 0.65})`;
+                    ctx.fill();
+                  }
+                }
+              }
+              row = endRow;
+              if (row >= rows) clearInterval(reveal);
+            }, 28);
+          };
+          img.onerror = () => {
+            idx++;
+            if (idx < sources.length) tryLoad();
+          };
+          img.src = sources[idx];
+        }
+
+        tryLoad();
       }
-      $("replyBox").classList.remove("open");
-      $("replyStatus").textContent = "Ответ отправлен. Передам его Диме 💛";
-      showToast("Ответ сохранён ✨");
-    });
+
+      if ($("shareBtn")) {
+        $("shareBtn").addEventListener("click", async () => {
+          const text = `Мы встречаем Новый год: ${state.date} · ${state.time} — ${state.plan}`;
+          if (navigator.share) {
+            try { await navigator.share({ title: "С Новым годом, Любимая", text, url: location.href }); return; } catch (e) {}
+          }
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(location.href);
+            showToast("Ссылка скопирована");
+          }
+        });
+      }
+
+      if ($("saveCardBtn")) {
+        $("saveCardBtn").addEventListener("click", () => {
+          const canvas = $("halftoneCanvas");
+          if (!canvas) return;
+          const link = document.createElement("a");
+          link.download = "new-year-wish.png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          showToast("Открытка сохранена");
+        });
+      }
+
+      if ($("replyToggleBtn")) {
+        $("replyToggleBtn").addEventListener("click", () => {
+          if ($("replyBox")) $("replyBox").classList.toggle("open");
+        });
+      }
+
+      if ($("sendReplyBtn")) {
+        $("sendReplyBtn").addEventListener("click", () => {
+          const msg = ($("replyTextarea") && $("replyTextarea").value.trim()) || "";
+          if (!msg) {
+            showToast("Напиши хотя бы пару слов");
+            return;
+          }
+          if ($("replyBox")) $("replyBox").classList.remove("open");
+          if ($("replyStatus")) $("replyStatus").textContent = "Ответ отправлен. Передам его Диме.";
+          showToast("Ответ сохранён");
+        });
+      }
+    })();
   </script>
 </body>
 </html>
